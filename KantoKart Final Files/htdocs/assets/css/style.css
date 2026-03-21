@@ -1,0 +1,1285 @@
+/**
+ * KantoKart - Main Stylesheet
+ * Color Palette: Green (#2E8B57), Orange (#F39C12), White, Gray (#F2F3F4)
+ */
+
+:root {
+    --primary-green: #2E8B57;
+    --primary-orange: #F39C12;
+    --light-gray: #F2F3F4;
+    --dark-gray: #2C3E50;
+    --white: #FFFFFF;
+    --success: #27AE60;
+    --danger: #E74C3C;
+    --warning: #F39C12;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--light-gray);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+    background: linear-gradient(135deg, var(--primary-green) 0%, #228B52 100%);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    padding: 1rem 0;
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white !important;
+    transition: transform 0.3s ease;
+}
+
+.navbar-brand:hover {
+    transform: scale(1.05);
+}
+
+.navbar-nav .nav-link {
+    color: rgba(255,255,255,0.9) !important;
+    margin: 0 0.3rem;
+    transition: all 0.3s ease;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+}
+
+.navbar-nav .nav-link:hover {
+    background-color: rgba(255,255,255,0.1);
+    color: white !important;
+}
+
+.btn-register {
+    background-color: var(--primary-orange) !important;
+    color: white !important;
+    padding: 0.5rem 1.5rem !important;
+    border-radius: 25px !important;
+}
+
+.btn-register:hover {
+    background-color: #E08E0B !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* ==================== HERO SECTION ==================== */
+.hero-section {
+    background: linear-gradient(135deg, rgba(46, 139, 87, 0.95), rgba(34, 139, 82, 0.95)),
+                url('https://images.unsplash.com/photo-1488459716781-31db52582fe9?w=1600') center/cover;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    color: white;
+    text-align: center;
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.hero-section h1 {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    animation: slideDown 0.8s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-section .tagline {
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    opacity: 0.95;
+}
+
+.cta-button {
+    background-color: var(--primary-orange);
+    color: white;
+    padding: 15px 50px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+    text-decoration: none;
+    display: inline-block;
+}
+
+.cta-button:hover {
+    background-color: #E08E0B;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(243, 156, 18, 0.5);
+    color: white;
+}
+
+/* ==================== CATEGORY CARDS ==================== */
+.category-card {
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.category-card .card {
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.category-card:hover .card {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3) !important;
+}
+
+.category-card img {
+    transition: transform 0.4s ease;
+}
+
+.category-card:hover img {
+    transform: scale(1.1);
+}
+
+.category-card .card-img-overlay {
+    transition: background 0.3s ease;
+}
+
+.category-card:hover .card-img-overlay {
+    background: linear-gradient(to bottom, rgba(46, 139, 87, 0.6), rgba(46, 139, 87, 0.9)) !important;
+}
+
+.categories-section {
+    min-height: 400px;
+}
+
+/* ==================== PRODUCT CARDS ==================== */
+.product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    background: white;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.product-card .card-body {
+    padding: 1.25rem;
+}
+
+.product-title {
+    font-weight: 600;
+    color: var(--dark-gray);
+    margin-bottom: 0.5rem;
+    font-size: 1.1rem;
+}
+
+.product-price {
+    color: var(--primary-orange);
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.stock-badge {
+    font-size: 0.85rem;
+}
+
+/* ==================== BUTTONS ==================== */
+.btn-primary {
+    background-color: var(--primary-green);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #228B52;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+.btn-warning {
+    background-color: var(--primary-orange);
+    border: none;
+    color: white;
+}
+
+.btn-warning:hover {
+    background-color: #E08E0B;
+}
+
+.btn-success {
+    background-color: var(--success);
+    border: none;
+}
+
+.btn-danger {
+    background-color: var(--danger);
+    border: none;
+}
+
+/* ==================== FORMS ==================== */
+.form-control:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+.form-select:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+/* Password Toggle Button */
+.input-group .btn-outline-secondary {
+    border-color: #ced4da;
+    color: #6c757d;
+    transition: all 0.3s ease;
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    position: relative;
+    z-index: 10;
+}
+
+.input-group .btn-outline-secondary:hover {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+    cursor: pointer !important;
+}
+
+.input-group .btn-outline-secondary:focus {
+    box-shadow: none;
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+    color: white;
+}
+
+.input-group .btn-outline-secondary:active {
+    background-color: var(--primary-green) !important;
+    border-color: var(--primary-green) !important;
+}
+
+.input-group .btn-outline-secondary i {
+    font-size: 1rem;
+    pointer-events: none;
+}
+
+/* Input group focus styling */
+.input-group:focus-within .btn-outline-secondary {
+    border-color: var(--primary-green);
+}
+
+/* Ensure input group works properly */
+.input-group {
+    display: flex;
+    position: relative;
+}
+
+.input-group .form-control {
+    flex: 1;
+}
+
+/* ==================== INFORMATIONAL PAGES ==================== */
+
+/* Hero sections - ONLY apply to sections with .hero-section class */
+section.hero-section {
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    padding: 80px 0;
+    color: white;
+    text-align: center;
+}
+
+section.hero-section h1 {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+section.hero-section .lead {
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Reset section defaults - prevent style leakage */
+section {
+    background: transparent;
+    color: inherit;
+    padding: 0;
+}
+
+/* Specific background colors for content sections */
+section.bg-white {
+    background-color: #ffffff !important;
+    padding: 3rem 0 !important;
+}
+
+section.bg-light,
+section[style*="background: #f8f9fa"],
+section.py-5 {
+    background-color: #f8f9fa !important;
+    padding: 3rem 0 !important;
+}
+
+/* Seller Guide Specific Styles */
+.step-number-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: white;
+    flex-shrink: 0;
+}
+
+.step-content h3 {
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.step-content p {
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.step-content ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.step-content ul li {
+    padding-left: 1.5rem;
+    margin-bottom: 0.5rem;
+    position: relative;
+}
+
+.step-content ul li:before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: var(--primary-green);
+    font-weight: bold;
+}
+
+/* Statistics cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+/* Info boxes with colored backgrounds */
+.info-box {
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+}
+
+.info-box h5 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.info-box ul {
+    margin-bottom: 0;
+    padding-left: 1.2rem;
+}
+
+.info-box.bg-success-light {
+    background-color: #d4edda;
+    border-left: 5px solid #28a745;
+}
+
+.info-box.bg-warning-light {
+    background-color: #fff3cd;
+    border-left: 5px solid #ffc107;
+}
+
+.info-box.bg-info-light {
+    background-color: #d1ecf1;
+    border-left: 5px solid #17a2b8;
+}
+
+/* About page value sections */
+.value-section {
+    padding: 2rem 0;
+}
+
+.value-card {
+    padding: 2rem;
+    text-align: center;
+    height: 100%;
+}
+
+.value-card i {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.value-card h4 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+/* Contact page specific */
+.contact-info-item {
+    margin-bottom: 2rem;
+}
+
+.contact-info-item h6 {
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    color: #6c757d;
+    margin-bottom: 0.5rem;
+}
+
+.contact-info-item p {
+    margin-bottom: 0.5rem;
+}
+
+.contact-info-item a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact-info-item a:hover {
+    color: var(--primary-green);
+}
+
+/* Ensure proper spacing for all sections */
+.py-5 {
+    padding-top: 3rem !important;
+    padding-bottom: 3rem !important;
+}
+
+.mb-4 {
+    margin-bottom: 1.5rem !important;
+}
+
+.mb-5 {
+    margin-bottom: 3rem !important;
+}
+
+/* Text colors */
+.text-muted {
+    color: #6c757d !important;
+}
+
+/* Border utilities */
+.border-bottom {
+    border-bottom: 1px solid #dee2e6 !important;
+}
+
+.pb-5 {
+    padding-bottom: 3rem !important;
+}
+
+/* Card hover effects for info pages */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+}
+
+/* About page value cards */
+.about-value-card {
+    transition: all 0.3s ease;
+}
+
+.about-value-card:hover {
+    transform: translateY(-10px);
+}
+
+/* Seller guide timeline steps */
+.step-card {
+    border-left: 5px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.step-card:hover {
+    border-left-color: var(--primary-green);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+}
+
+/* FAQ Accordion styling */
+.accordion-button {
+    font-weight: 600;
+    color: var(--dark-gray);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+.accordion-button:focus {
+    box-shadow: none;
+    border-color: var(--primary-green);
+}
+
+.accordion-button::after {
+    filter: brightness(0) invert(1);
+}
+
+.accordion-button:not(.collapsed)::after {
+    filter: brightness(1) invert(0);
+}
+
+/* Contact form styling */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-green);
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+/* Contact page map responsiveness */
+iframe {
+    max-width: 100%;
+}
+
+/* Badge and icon colors for info pages */
+.badge {
+    padding: 0.5em 1em;
+    font-weight: 600;
+}
+
+.badge.bg-primary {
+    background-color: var(--primary-green) !important;
+}
+
+/* Social links hover effects */
+.social-links a {
+    transition: all 0.3s ease;
+}
+
+.social-links a:hover {
+    transform: scale(1.1);
+    opacity: 0.8;
+}
+
+/* Button hover effects for CTA sections */
+.btn-lg {
+    padding: 12px 30px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-lg:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Info card borders */
+.border-left-primary {
+    border-left: 5px solid var(--primary-green) !important;
+}
+
+.border-left-warning {
+    border-left: 5px solid var(--primary-orange) !important;
+}
+
+.border-left-info {
+    border-left: 5px solid #3498DB !important;
+}
+
+/* Alert styling for contact page */
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+.alert-success {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+.alert-info {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.alert-warning {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* Responsive adjustments for info pages */
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 50px 0 !important;
+    }
+    
+    .hero-section h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    .hero-section .lead {
+        font-size: 1.2rem !important;
+    }
+    
+    .display-3 {
+        font-size: 2.5rem !important;
+    }
+    
+    .display-5 {
+        font-size: 2rem !important;
+    }
+}
+
+/* Animation for page load */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Section spacing consistency */
+section {
+    scroll-margin-top: 80px;
+}
+
+/* Card image styling */
+.card img {
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+
+/* Bootstrap icon sizing for info pages */
+.bi {
+    vertical-align: middle;
+}
+
+/* Smooth scroll behavior */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Text shadow for hero sections */
+.text-shadow {
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* Gradient backgrounds */
+.gradient-green {
+    background: linear-gradient(135deg, var(--primary-green), #1A5C38);
+}
+
+.gradient-orange {
+    background: linear-gradient(135deg, var(--primary-orange), #E67E22);
+}
+
+.gradient-blue {
+    background: linear-gradient(135deg, #3498DB, #2980B9);
+}
+
+.auth-card {
+    max-width: 450px;
+    margin: 3rem auto;
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+}
+
+.auth-card .card-header {
+    background: linear-gradient(135deg, var(--primary-green), #228B52);
+    color: white;
+    border-radius: 15px 15px 0 0 !important;
+    padding: 1.5rem;
+}
+
+/* ==================== TABLES ==================== */
+.table {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.table thead {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(46, 139, 87, 0.05);
+}
+
+/* ==================== DASHBOARD CARDS ==================== */
+.dashboard-card {
+    border: none;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+}
+
+.dashboard-card.card-green {
+    background: linear-gradient(135deg, var(--primary-green), #228B52);
+    color: white;
+}
+
+.dashboard-card.card-orange {
+    background: linear-gradient(135deg, var(--primary-orange), #E08E0B);
+    color: white;
+}
+
+.dashboard-card.card-blue {
+    background: linear-gradient(135deg, #3498DB, #2980B9);
+    color: white;
+}
+
+.dashboard-card.card-red {
+    background: linear-gradient(135deg, #E74C3C, #C0392B);
+    color: white;
+}
+
+.dashboard-card h3 {
+    font-size: 2.5rem;
+    font-weight: bold;
+}
+
+/* ==================== ALERTS ==================== */
+.alert {
+    border-radius: 10px;
+    border: none;
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+    background-color: var(--dark-gray);
+    color: #ECF0F1;
+    padding: 3rem 0 1rem;
+    margin-top: auto;
+}
+
+.footer h5, .footer h6 {
+    color: var(--primary-orange);
+    margin-bottom: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+/* Footer Links - Base Styles */
+.footer a {
+    color: #ECF0F1;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    position: relative;
+    display: inline-block;
+}
+
+/* Footer Links - Hover Effects */
+.footer a:hover {
+    color: var(--primary-orange);
+    transform: translateX(5px);
+}
+
+/* Footer Links - Underline Effect on Hover */
+.footer a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--primary-orange);
+    transition: width 0.3s ease;
+}
+
+.footer a:hover::after {
+    width: 100%;
+}
+
+/* Footer List Links - Specific Styling */
+.footer ul.list-unstyled li a {
+    padding: 0.3rem 0;
+    display: block;
+    transition: all 0.3s ease;
+}
+
+.footer ul.list-unstyled li a:hover {
+    padding-left: 10px;
+}
+
+/* Social Links - Enhanced Hover */
+.footer .social-links a {
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.footer .social-links a:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: var(--primary-orange);
+    color: white !important;
+    box-shadow: 0 5px 15px rgba(243, 156, 18, 0.4);
+}
+
+/* Footer Social Icons - Rotate on Hover */
+.footer .social-links a i {
+    transition: transform 0.3s ease;
+}
+
+.footer .social-links a:hover i {
+    transform: rotate(360deg);
+}
+
+/* Remove underline ::after for social links */
+.footer .social-links a::after {
+    display: none;
+}
+
+/* Email & Phone Links - Special Hover */
+.footer a[href^="mailto"]:hover,
+.footer a[href^="tel"]:hover {
+    color: var(--primary-green);
+}
+
+/* Footer Text Muted */
+.footer .text-muted {
+    color: #D5DBDB !important;
+    transition: color 0.3s ease;
+}
+
+/* Footer Buttons (if any) */
+.footer .btn {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.footer .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+    border-color: var(--primary-orange);
+}
+
+/* Accessibility - Focus States */
+.footer a:focus {
+    outline: 2px solid var(--primary-orange);
+    outline-offset: 3px;
+    color: var(--primary-orange);
+}
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    .footer .social-links a {
+        width: 45px;
+        height: 45px;
+        line-height: 45px;
+        font-size: 1.3rem;
+    }
+    
+    .footer a:hover {
+        transform: translateX(3px);
+    }
+    
+    .footer ul.list-unstyled li a:hover {
+        padding-left: 5px;
+    }
+}
+
+/* ==================== CART ==================== */
+.cart-item {
+    background: white;
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.cart-summary {
+    background: white;
+    border-radius: 10px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 100px;
+}
+
+/* ==================== BADGES ==================== */
+.badge {
+    padding: 0.5em 0.8em;
+    border-radius: 20px;
+}
+
+.badge-pending {
+    background-color: var(--warning);
+}
+
+.badge-preparing {
+    background-color: #3498DB;
+}
+
+.badge-delivered {
+    background-color: var(--success);
+}
+
+.badge-cancelled {
+    background-color: var(--danger);
+}
+
+/* ==================== PAGINATION ==================== */
+.pagination .page-link {
+    color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+/* ==================== CATEGORY PILLS ==================== */
+.category-filter {
+    margin-bottom: 2rem;
+}
+
+.category-pill {
+    display: inline-block;
+    padding: 0.5rem 1.5rem;
+    margin: 0.25rem;
+    background-color: white;
+    border: 2px solid var(--primary-green);
+    color: var(--primary-green);
+    border-radius: 25px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.category-pill:hover, .category-pill.active {
+    background-color: var(--primary-green);
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 768px) {
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+    
+    .hero-section .tagline {
+        font-size: 1.2rem;
+    }
+    
+    .dashboard-card h3 {
+        font-size: 2rem;
+    }
+}
+
+/* ==================== ANIMATIONS ==================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* ==================== LOADING SPINNER ==================== */
+.spinner-border-custom {
+    color: var(--primary-green);
+}
+
+/* ==================== IMAGE UPLOAD PREVIEW ==================== */
+.image-preview {
+    max-width: 200px;
+    max-height: 200px;
+    margin-top: 1rem;
+    border-radius: 10px;
+    border: 2px solid var(--light-gray);
+}
+
+/* ==================== ABOUT PAGE ==================== */
+.about-hero {
+    background: linear-gradient(135deg, #2E8B57, #1A5C38);
+    padding: 80px 0;
+    color: white;
+}
+
+.mission-vision-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.mission-vision-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15) !important;
+}
+
+.value-card {
+    transition: transform 0.3s ease;
+}
+
+.value-card:hover {
+    transform: translateY(-5px);
+}
+
+/* ==================== SELLER GUIDE PAGE ==================== */
+.step-number {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.accordion-button:not(.collapsed) {
+    background-color: #e8f5e9;
+    color: #2E8B57;
+}
+
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+}
+
+/* ==================== CONTACT PAGE ==================== */
+#contactForm input:focus,
+#contactForm select:focus,
+#contactForm textarea:focus {
+    border-color: #3498DB;
+    box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+.map-container iframe {
+    border-radius: 15px;
+}
+
+/* ==================== HERO SECTIONS (ALL PAGES) ==================== */
+.hero-section {
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section .container {
+    position: relative;
+    z-index: 1;
+}
+
+/* ==================== CARDS & SHADOWS ==================== */
+.shadow-hover {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.shadow-hover:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-5px);
+}
+
+.card-lift {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.card-lift:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ==================== BUTTONS ENHANCED ==================== */
+.btn-lg {
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 8px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2E8B57, #228B52);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #228B52, #1A5C38);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #F39C12, #E67E22);
+    border: none;
+    color: white;
+    transition: all 0.3s ease;
+}
+
+.btn-warning:hover {
+    background: linear-gradient(135deg, #E67E22, #D35400);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+    color: white;
+}
+
+.btn-outline-primary:hover {
+    background-color: #2E8B57;
+    border-color: #2E8B57;
+    transform: translateY(-2px);
+}
+
+.btn-outline-light {
+    border-width: 2px;
+    font-weight: 500;
+}
+
+.btn-outline-light:hover {
+    background-color: white;
+    color: #2E8B57;
+    transform: translateY(-2px);
+}
+
+/* ==================== UTILITY CLASSES ==================== */
+.text-primary-green {
+    color: #2E8B57 !important;
+}
+
+.bg-primary-green {
+    background-color: #2E8B57 !important;
+}
+
+.border-primary-green {
+    border-color: #2E8B57 !important;
+}
+
+.rounded-15 {
+    border-radius: 15px !important;
+}
+
+/* ==================== RESPONSIVE FOR NEW PAGES ==================== */
+@media (max-width: 992px) {
+    .hero-section h1 {
+        font-size: 2.5rem !important;
+    }
+    
+    .hero-section .lead {
+        font-size: 1.2rem !important;
+    }
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 50px 0 !important;
+    }
+    
+    .hero-section h1 {
+        font-size: 2rem !important;
+    }
+    
+    .btn-lg {
+        padding: 10px 20px;
+        font-size: 1rem;
+    }
+    
+    .col-md-6 .card-body {
+        padding: 1.5rem !important;
+    }
+}
+
+/* ==================== CTA SECTION ==================== */
+.cta-section {
+    background: linear-gradient(135deg, #F39C12, #E67E22);
+    color: white;
+    padding: 6rem 0;
+}
+
+.cta-section h2 {
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.cta-section p {
+    margin-bottom: 2rem;
+    font-size: 1.25rem;
+}
+
+/* Buttons inside CTA */
+.cta-section .btn-light {
+    background-color: white;
+    color: var(--primary-orange);
+    border-radius: 8px;
+    padding: 0.8rem 1.5rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.cta-section .btn-light:hover {
+    background-color: #f2f2f2;
+    transform: translateY(-2px);
+}
+
+.cta-section .btn-outline-light {
+    color: white;
+    border: 2px solid white;
+}
+
+.cta-section .btn-outline-light:hover {
+    background-color: white;
+    color: var(--primary-orange);
+    transform: translateY(-2px);
+}
+
+.d-flex.gap-3 {
+    gap: 1.5rem !important;
+}
